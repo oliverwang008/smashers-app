@@ -367,27 +367,22 @@ function DropBox({
           }}>
             {label}
           </span>
-          {courtStatus && (
+          {courtStatus === 'locked' && (
             <span className="mono" style={{
               fontSize: '0.45rem', letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: courtStatus === 'open' ? 'var(--green)' : 'var(--pink)',
-              background: courtStatus === 'open' ? 'rgba(74,222,128,0.10)' : 'rgba(255,77,109,0.10)',
-              border: `1px solid ${courtStatus === 'open' ? 'rgba(74,222,128,0.28)' : 'rgba(255,77,109,0.28)'}`,
+              color: 'var(--pink)',
+              background: 'rgba(255,77,109,0.10)',
+              border: '1px solid rgba(255,77,109,0.28)',
               borderRadius: 4,
               padding: '0.1rem 0.3rem',
               flexShrink: 0,
             }}>
-              {courtStatus}
+              locked
             </span>
           )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          {maxCount !== undefined && (
-            <span className="mono" style={{ fontSize: '0.5rem', color: isFull ? accentColor : 'var(--text-faint)' }}>
-              {count}/{maxCount}
-            </span>
-          )}
           {onToggleLock && editMode && (
             <button
               onClick={onToggleLock}
